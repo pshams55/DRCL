@@ -1,6 +1,5 @@
-# DRCL
+# DRCL: Selective Parameter Retention for Task-Incremental Learning via Proximal Splitting
 
-PyTorch code for **Selective Parameter Retention for Task-Incremental Learning via Proximal Splitting**.
 
 ## Install
 
