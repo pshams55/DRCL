@@ -1,4 +1,4 @@
-"""Short end-to-end runs."""
+"""End-to-end runs."""
 import json
 import os
 import sys
