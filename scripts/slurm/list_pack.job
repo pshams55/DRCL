@@ -1,0 +1,29 @@
+#!/bin/bash
+# Run PACK lines of $LIST on one GPU.
+#SBATCH --job-name=drcl_pack
+#SBATCH --account=YOUR_ACCOUNT
+#SBATCH --partition=YOUR_PARTITION
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=96G
+#SBATCH --time=0-02:00:00
+#SBATCH --output=logs/%x-%A_%a.log
+DRCL_ROOT=${DRCL_ROOT:-$HOME/drcl_work}; export DRCL_ROOT
+module purge
+module load YOUR_PYTORCH_MODULE
+cd ${DRCL_CODE:-$HOME/drcl}
+PACK=${PACK:-4}
+export OMP_NUM_THREADS=1
+N=$(wc -l < "$LIST")
+for k in $(seq 0 $((PACK - 1))); do
+  i=$((SLURM_ARRAY_TASK_ID * PACK + k))
+  [ $i -ge $N ] && break
+  LINE=$(sed -n "$((i + 1))p" "$LIST" | tr -d '\r')
+  NAME=${LINE%%|*}
+  ARGS=${LINE#*|}
+  echo "[$i] name=$NAME args=$ARGS host=$(hostname)"
+  python main.py --name "$NAME" $ARGS --data_root ${DRCL_ROOT}/data \
+      --out ${DRCL_ROOT}/runs > ${DRCL_ROOT}/logs/pack-${SLURM_ARRAY_JOB_ID}-$i.log 2>&1 &
+done
+wait
+echo done

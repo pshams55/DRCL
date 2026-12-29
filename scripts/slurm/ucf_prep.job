@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --job-name=ucf_prep
+#SBATCH --account=YOUR_ACCOUNT
+#SBATCH --partition=YOUR_PARTITION
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=48G
+#SBATCH --time=00:30:00
+#SBATCH --output=logs/ucf_prep-%j.log
+DRCL_ROOT=${DRCL_ROOT:-$HOME/drcl_work}; export DRCL_ROOT
+set -e
+# put UCF101.rar and UCF101TrainTestSplits-RecognitionTask.zip in $D first
+D=${DRCL_ROOT}/data/ucf101; cd $D
+[ -f UCF-101/YoYo/v_YoYo_g25_c05.avi ] || bsdtar -xf UCF101.rar
+[ -d ucfTrainTestlist ] || 7z x -y -bd UCF101TrainTestSplits-RecognitionTask.zip > unzip.log
+ls UCF-101 | wc -l; ls ucfTrainTestlist
+module load YOUR_PYTORCH_MODULE
+which ffmpeg ffprobe
+cd ${DRCL_CODE:-$HOME/drcl}
+python tools/prepare_ucf101.py --root $D --frames 8 --size 112 --workers 16
+ls -la $D/*.npz

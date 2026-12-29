@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --job-name=in32_conv
+#SBATCH --account=YOUR_ACCOUNT
+#SBATCH --partition=YOUR_PARTITION
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=32G
+#SBATCH --time=0-01:00:00
+#SBATCH --output=logs/%x-%j.log
+DRCL_ROOT=${DRCL_ROOT:-$HOME/drcl_work}; export DRCL_ROOT
+module purge
+module load YOUR_PYTORCH_MODULE
+cd ${DRCL_CODE:-$HOME/drcl}
+python tools/conv_in32.py ${DRCL_ROOT}/data/imagenet_raw ${DRCL_ROOT}/data/imagenet
+python -c "
+import sys; sys.path.insert(0, '.')
+from drcl.data import load_imagenet
+Xtr, ytr, Xte, yte = load_imagenet('${DRCL_ROOT}/data/imagenet')
+print('loader', Xtr.shape, Xtr.dtype, ytr.min(), ytr.max(), Xte.shape, yte.min(), yte.max())
+"
+ls -l ${DRCL_ROOT}/data/imagenet
