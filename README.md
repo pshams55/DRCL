@@ -40,7 +40,6 @@ All benchmarks: `bash train.sh`. Each benchmark uses its own preset and λ:
 | ImageNet [100] | `rn_imagenet_100` | 6 |
 | UCF101 [50] | `rn_ucf101_50` | 12 |
 
-Results are written to `runs/<name>/seed<k>/results.json`.
 
 ## Tests
 
@@ -50,7 +49,3 @@ python tests/test_fused.py
 python tests/test_smoke.py
 python tests/test_video.py
 ```
-
-## Citation
-
-The BibTeX entry will be added after publication.
