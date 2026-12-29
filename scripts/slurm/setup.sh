@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run once from the repository folder.
+# Run from the repository folder.
 DRCL_ROOT=${DRCL_ROOT:-$HOME/drcl_work}; export DRCL_ROOT
 set -e
 mkdir -p ${DRCL_ROOT}/{data,runs,logs}
