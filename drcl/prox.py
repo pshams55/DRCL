@@ -68,16 +68,16 @@ def drs_update_l1_fused(y: List[Tensor], x: List[Tensor], x_old: List[Tensor], t
     S = [i for i, s in enumerate(shared) if s]
     xS, yS, xoS = [x[i] for i in S], [y[i] for i in S], [x_old[i] for i in S]
     tS = [taus[i] * scale for i in S]
-    r = torch._foreach_mul(xS, 2.0)                          # y_ref = 2 x - y
+    r = torch._foreach_mul(xS, 2.0)                          
     torch._foreach_sub_(r, yS)
-    u = torch._foreach_sub(r, xoS)                           # v - x_old
-    m = torch._foreach_abs(u)                                # clamp(|u| - tau, 0)
+    u = torch._foreach_sub(r, xoS)                           
+    m = torch._foreach_abs(u)                                
     torch._foreach_sub_(m, tS)
     torch._foreach_clamp_min_(m, 0.0)
-    st = torch._foreach_sign(u)                              # sign(u) * clamp(...)
+    st = torch._foreach_sign(u)                              
     torch._foreach_mul_(st, m)
-    zS = torch._foreach_add(xoS, st)                         # z = x_old + S_tau(v - x_old)
-    d = torch._foreach_sub(zS, xS)                           # y_new = y + alpha (z - x)
+    zS = torch._foreach_add(xoS, st)                         
+    d = torch._foreach_sub(zS, xS)                           
     torch._foreach_mul_(d, alpha)
     ynS = torch._foreach_add(yS, d)
     z, y_new = [None] * len(x), [None] * len(x)
