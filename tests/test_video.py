@@ -1,4 +1,4 @@
-"""Video pipeline on a small fake file."""
+"""Video pipeline"""
 import os
 import sys
 import tempfile
