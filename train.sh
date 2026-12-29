@@ -1,5 +1,5 @@
 #!/bin/bash
-# Train DRCL on all benchmarks:  bash train.sh [preset ...]
+# Train DRCL on all benchmarks:  bash train.sh
 set -e
 DATA=${DATA:-data}
 OUT=${OUT:-runs}
